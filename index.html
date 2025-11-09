@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 + CSS + jQuery + Ajax 範例</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4a90e2;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #357ab8;
+    }
+
+    #postList {
+      margin-top: 20px;
+    }
+
+    .post {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #eee;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>我的 HTML5 + jQuery + Ajax 範例</h1>
+    <p>按下按鈕即從 JSON API 載入資料</p>
+  </header>
+
+  <main>
+    <button id="loadBtn">載入文章</button>
+    <div id="postList"></div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> My Demo Page
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+    // 動態顯示年份
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 使用 jQuery + Ajax 載入 JSON 資料
+    $(document).ready(function() {
+      $("#loadBtn").click(function() {
+        $.ajax({
+          url: "https://jsonplaceholder.typicode.com/posts?_limit=5", // 公開測試 API
+          type: "GET",
+          dataType: "json",
+          success: function(data) {
+            $("#postList").empty();
+            data.forEach(function(post) {
+              $("#postList").append(`
+                <div class="post">
+                  <h3>${post.title}</h3>
+                  <p>${post.body}</p>
+                </div>
+              `);
+            });
+          },
+          error: function() {
+            $("#postList").html("<p>載入資料失敗，請稍後再試。</p>");
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
